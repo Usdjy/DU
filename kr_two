@@ -1,0 +1,180 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "d694586d-e00a-4274-a5fa-e8144e00af6a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sympy import * # пакет символьных вычислений\n",
+    "import numpy as np # пакет для работы с многомерными массивами"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "017d2ed7-b251-4d09-aa27-a7d4e3b74b37",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/latex": [
+       "$\\displaystyle \\operatorname{coord}{\\left(t \\right)} = 400.0 \\log{\\left(\\cos{\\left(0.035 t - 0.90975315794421 \\right)} \\right)} + 195.142830468991$"
+      ],
+      "text/plain": [
+       "Eq(coord(t), 400.0*log(cos(0.035*t - 0.90975315794421)) + 195.142830468991)"
+      ]
+     },
+     "execution_count": 19,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "t = symbols('t', positive=True)\n",
+    "m = symbols('m', positive=True)\n",
+    "coord = Function('coord')(t)\n",
+    "v = Derivative(coord, t)\n",
+    "a = Derivative(coord, t, 2)\n",
+    "eq = Eq(m*a, -0.05 * (9.8 * m - v * v * 30) - 10 * v * v) #<- 2zn posle vsego\n",
+    "x0_1, v0_1, m1 = 0, 18, 3400\n",
+    "ics1 = {coord.subs(t, 0): x0_1,\n",
+    "        v.subs(t, 0): v0_1}\n",
+    "sol1 = dsolve(eq.subs({m: m1}), coord, ics=ics1)\n",
+    "sol2 = sol1[0]\n",
+    "sol2"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "293c53a6-4364-4624-9ef1-7256c3bd86e8",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/latex": [
+       "$\\displaystyle - \\frac{14.0 \\sin{\\left(0.035 t - 0.90975315794421 \\right)}}{\\cos{\\left(0.035 t - 0.90975315794421 \\right)}}$"
+      ],
+      "text/plain": [
+       "-14.0*sin(0.035*t - 0.90975315794421)/cos(0.035*t - 0.90975315794421)"
+      ]
+     },
+     "execution_count": 10,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "vel = diff(sol2.rhs, t) #<- vel(t) \n",
+    "vel"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "6854af5d-da60-4dcb-95fb-eaae0cf40244",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/latex": [
+       "$\\displaystyle 25.9929473698346$"
+      ],
+      "text/plain": [
+       "25.9929473698346"
+      ]
+     },
+     "execution_count": 12,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "t1 = nsolve(vel, 10) #<- t(ost) \n",
+    "t1"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "2b429bef-00c3-4f96-ab63-a4bad77e28e9",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/latex": [
+       "$\\displaystyle \\operatorname{coord}{\\left(25.9929473698346 \\right)} = 195.142830468991$"
+      ],
+      "text/plain": [
+       "Eq(coord(25.9929473698346), 195.142830468991)"
+      ]
+     },
+     "execution_count": 14,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "x2 = sol2.subs({t: t1}) #<- skolko ona prowla do t(ost)\n",
+    "x2"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "d361d122-e4bd-4d12-809d-9c8c23349723",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "t=26, x=195\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"t=26, x=195\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4c1678e5-5d4e-4a2b-b0b0-d726349e0aee",
+   "metadata": {},
+   "source": [
+    "# ???"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "dd2215ac-9b2e-42ec-af9c-7c16a46c6e0c",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.4"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
